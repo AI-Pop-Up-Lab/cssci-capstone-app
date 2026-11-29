@@ -3,8 +3,8 @@ user limiting for the midterm event persona chat (replaces the old user_limiting
 
 three protections, all checked in ChatGuard.try_start():
   1. one request at a time per client (server side, so it can't be bypassed from the frontend)
-  2. daily message limit per client (default 25)
-  3. daily message limit across ALL clients (default 1000)
+  2. daily message limit per client (default 30)
+  3. daily message limit across ALL clients (default 180)
 
 counters live in a small JSON file so they survive restarts, and they reset
 automatically at UTC midnight (no cron / ip_reset.py needed).
@@ -18,8 +18,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-PER_IP_DAILY_LIMIT = int(os.getenv("MIDTERM_IP_DAILY_LIMIT", "25"))
-GLOBAL_DAILY_LIMIT = int(os.getenv("MIDTERM_GLOBAL_DAILY_LIMIT", "1000"))
+PER_IP_DAILY_LIMIT = int(os.getenv("MIDTERM_IP_DAILY_LIMIT", "30"))
+GLOBAL_DAILY_LIMIT = int(os.getenv("MIDTERM_GLOBAL_DAILY_LIMIT", "180"))
 
 # a request slot older than this is treated as stuck and freed (safety net)
 STALE_SLOT_SECS = 180

@@ -165,7 +165,7 @@ async def chat(request: Request, request_body: ChatRequest):
     history = [turn.model_dump() for turn in request_body.chat_history]
 
     # user limiting (chat_guard.py): one request at a time per client,
-    # 25 messages/day per client, 1000 messages/day across all clients
+    # 30 messages/day per client, 180 messages/day across all clients
     verdict = guard.try_start(key)
     if verdict == BUSY:
         return _single_message(REQUEST_ONGOING_MESSAGE)
