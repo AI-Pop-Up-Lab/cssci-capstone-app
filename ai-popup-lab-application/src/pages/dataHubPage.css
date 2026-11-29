@@ -102,6 +102,11 @@
     background: linear-gradient(180deg, rgba(252, 191, 183, 1) 0%, rgba(51, 80, 88, 1) 100%);
 }
 
+.datahub-colour-transition#dark-to-light{
+    background: #9BA9B0;
+    background: linear-gradient(180deg,rgba(155, 169, 176, 1) 0%, rgba(209, 227, 221, 1) 100%);
+}
+
 #datahub-interview-data{
     background-color: #9BA9B0;
     color: #FCBFB7;
@@ -141,6 +146,7 @@
     border: 0;
     border-radius: 18px;
     padding: 10px 20px;
+    text-decoration: none;
     display: flex;
     align-items: center;
     margin: 10px 10px 10px 0;
@@ -247,8 +253,8 @@
     color: #FCBFB7;
     font-size: 12px;
     line-height: 1.6;
-    padding: 12px 24px;
-    text-align: center;
+    padding: 12px 36px 12px 24px;
+    text-align: left;
 }
 
 .datahub-citation:hover .datahub-citation-popup,
@@ -304,16 +310,27 @@
     color: #FCBFB7;
     font-size: 12px;
     line-height: 1.6;
-    padding: 12px 24px;
-    text-align: center;
+    padding: 12px 36px 12px 24px;
+    text-align: left;
 }
 
 .datahub-citation-popup > p{
     margin: 0;
 }
 
-.datahub-citation-popup > p + p{
+.datahub-citation-popup > p + p,
+.datahub-citation-popup > p + pre{
     margin-top: 8px;
+}
+
+.datahub-citation-popup > pre{
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    font-size: inherit;
+    line-height: 1.5;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .datahub-citation-menu{

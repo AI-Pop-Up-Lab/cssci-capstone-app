@@ -4,23 +4,29 @@ import { useInView } from "react-intersection-observer"
 import { useTranslation, Trans } from 'react-i18next';
 
 import './dataHubPage.css';
-import downloadIcon from '../assets/svgs/downloadIcon.svg'
+// import downloadIcon from '../assets/svgs/downloadIcon.svg' // unused while downloads are hidden/replaced by external links
 
-const availableCountries = ['netherlands', 'denmark', 'sweden']
+// only the Netherlands is offered for now
+const availableCountries = ['netherlands']
+
+// human interview transcripts and survey data live in one Harvard Dataverse dataset
+const humanDataUrl = 'https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/KOT9XX';
 
 const humanDataCitations = {
   apa7: "Ali, A., Jonaitis, D., Agarwal, S., Roskam, A., Corcoran, B., M\u00fcller, M., Xi, W., Tuls, J., Bleekemolen, S., Truong, P. Q. N., Miao, X., & Cerina, R. (2026). Unstructured interviews and survey responses of Dutch voters: Their views, issues, and media diet (Version 2) [Data set]. Harvard Dataverse. https://doi.org/10.7910/DVN/KOT9XX",
   bibtex: `@data{DVN/KOT9XX_2026,
-author = {Ali, Ava and Jonaitis, Danielius and Agarwal, Shriya and Roskam, Alexandra and Corcoran, Brendan and M\u00fcller, Magdolna and Xi, Wenyi and Tuls, Jelle and Bleekemolen, Shanella and Truong, Pham Quynh Nhu and Miao, Xuan and Cerina, Roberto},
-publisher = {Harvard Dataverse},
-title = {{Unstructured interviews and survey responses of Dutch voters: their views, issues, and media diet}},
-UNF = {UNF:6:TZjvp/X+7WUFeMUHKtWQcQ==},
-year = {2026},
-version = {V2},
-doi = {10.7910/DVN/KOT9XX},
-url = {https://doi.org/10.7910/DVN/KOT9XX}
+  author = {Ali, Ava and Jonaitis, Danielius and Agarwal, Shriya and Roskam, Alexandra and Corcoran, Brendan and M\u00fcller, Magdolna and Xi, Wenyi and Tuls, Jelle and Bleekemolen, Shanella and Truong, Pham Quynh Nhu and Miao, Xuan and Cerina, Roberto},
+  publisher = {Harvard Dataverse},
+  title = {{Unstructured interviews and survey responses of Dutch voters: their views, issues, and media diet}},
+  UNF = {UNF:6:TZjvp/X+7WUFeMUHKtWQcQ==},
+  year = {2026},
+  version = {V2},
+  doi = {10.7910/DVN/KOT9XX},
+  url = {https://doi.org/10.7910/DVN/KOT9XX}
 }`
 };
+
+/* HIDDEN FOR NOW (stratification frames section)
 const stratificationFrameCitations = {
   sweden: {
     apa7: "Jonaitis, D., Agarwal, S., Roskam, A., Corcoran, B., Ali, A., & Cerina, R. (2026). Stratification frame for Sweden, 2026 parliamentary elections [Data set]. Mechanical Pollster. https://mechanical-pollster.com/...data hub",
@@ -53,6 +59,7 @@ const stratificationFrameCitations = {
 }`
   }
 };
+*/
 
 // quotation-mark bubble offering citation formats and pinning its selected citation after a sustained hover
 function CitationBubble({ citations }) {
@@ -63,6 +70,7 @@ function CitationBubble({ citations }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFormatMenuOpen, setIsFormatMenuOpen] = useState(false);
   const [selectedCitation, setSelectedCitation] = useState(null);
+  const [selectedFormat, setSelectedFormat] = useState(null);
   const hoverTimer = useRef(null);
 
   const clearHoverTimer = () => {
@@ -89,13 +97,16 @@ function CitationBubble({ citations }) {
     setIsPinned(false);
     setIsDismissed(true);
     setSelectedCitation(null);
+    setSelectedFormat(null);
     setCopied(false);
   };
 
-  const selectCitation = async (citation) => {
+  const selectCitation = async (format) => {
+    const citation = citations[format];
     try {
       await navigator.clipboard.writeText(citation);
       setSelectedCitation(citation);
+      setSelectedFormat(format);
       setIsFormatMenuOpen(false);
       setIsPinned(true);
       setCopied(true);
@@ -105,22 +116,28 @@ function CitationBubble({ citations }) {
     }
   };
 
+  // the popup is hidden while the format menu is open so the two never overlap
+  const showPopup = selectedCitation && (isHovered || isPinned) && !isDismissed && !isFormatMenuOpen;
+
   return (
     <div className="datahub-citation" onMouseEnter={pinCitation} onMouseLeave={clearHoverTimer}>
       <button type="button" className={`datahub-citation-bubble ${isLoading ? 'datahub-citation-loading' : ''}`} onClick={() => setIsFormatMenuOpen(!isFormatMenuOpen)} aria-label="Choose citation format" aria-expanded={isFormatMenuOpen} title="Choose citation format">&rdquo;</button>
       {isFormatMenuOpen && <div className="datahub-citation-menu">
-        <button type="button" onClick={() => selectCitation(citations.apa7)}>APA 7</button>
-        <button type="button" onClick={() => selectCitation(citations.bibtex)}>BibTeX</button>
+        <button type="button" onClick={() => selectCitation('apa7')}>APA 7</button>
+        <button type="button" onClick={() => selectCitation('bibtex')}>BibTeX</button>
       </div>}
-      {selectedCitation && (isHovered || isPinned) && !isDismissed && <div className="datahub-citation-popup">
+      {showPopup && <div className="datahub-citation-popup">
         <button type="button" className="datahub-citation-close" onClick={closeCitation} aria-label="Close citation" title="Close citation">&times;</button>
-        <p>{copied ? 'Citation copied to clipboard.' : selectedCitation}</p>
-        {copied && <p>{selectedCitation}</p>}
+        {copied && <p>Citation copied to clipboard.</p>}
+        {selectedFormat === 'bibtex'
+          ? <pre>{selectedCitation}</pre>
+          : <p>{selectedCitation}</p>}
       </div>}
     </div>
   );
 }
 
+/* HIDDEN FOR NOW (only used by the survey / stratification download buttons)
 // function for downloading a file
 const downloadFile = async (filename, data) => {
 
@@ -133,6 +150,7 @@ const downloadFile = async (filename, data) => {
   a.click();
   URL.revokeObjectURL(url);
 };
+*/
 
 function DataHubPage() {
 
@@ -144,6 +162,7 @@ function DataHubPage() {
     return [ref, inView]
   }
 
+  /* HIDDEN FOR NOW
   // function to receive stratification frame file from backend API using country
   const downloadStratificationFrame = async (country) => {
     try {
@@ -173,10 +192,11 @@ function DataHubPage() {
       alert(t('datahubPage.downloadError'));
     }
   };
+  */
 
   const [ref1, inView1] = useInViewAnimation();
-  const [ref2, inView2] = useInViewAnimation();
-  const [ref3, inView3] = useInViewAnimation();
+  // const [ref2, inView2] = useInViewAnimation(); // synthetic surveys section (hidden)
+  // const [ref3, inView3] = useInViewAnimation(); // stratification frames section (hidden)
 
   const [selectedCountry, setSelectedCountry] = useState(availableCountries[0]);
 
@@ -211,20 +231,17 @@ function DataHubPage() {
             <div className="datahub-interview-set">
                 <p className='datahub-interview-timeframe'>{t('datahubPage.interview.timeframe2')}</p>
                 <div className='datahub-data-buttonrow'>
-                    <button onClick={() => downloadFieldworkData('main', 'transcript', selectedCountry)} className='datahub-download-button-light'>{t('datahubPage.interview.transcripts')}<img src={downloadIcon} alt="" /></button>
-                    <CitationBubble citations={humanDataCitations} />
-                </div>
-                <div className='datahub-data-buttonrow'>
-                    <button onClick={() => downloadFieldworkData('main', 'survey', selectedCountry)} className='datahub-download-button-light'>{t('datahubPage.interview.surveyData')}<img src={downloadIcon} alt="" /></button>
-                    <button className='datahub-download-codebook'>{t('datahubPage.codebook')}<img src={downloadIcon} alt="" /></button>
+                    <a href={humanDataUrl} target="_blank" rel="noopener noreferrer" className='datahub-download-button-light'>{t('datahubPage.interview.transcriptsAndSurveyData', { defaultValue: 'Human interview transcripts and human survey data' })}</a>
                     <CitationBubble citations={humanDataCitations} />
                 </div>
             </div>
         </div>
 
-        <div className='datahub-colour-transition' id="dark-to-pink"></div>
+        <div className='datahub-colour-transition' id="dark-to-light"></div>
+        {/* <div className='datahub-colour-transition' id="dark-to-pink"></div> */}
         </>}
 
+        {/* HIDDEN FOR NOW: synthetic surveys section
         <div id="datahub-survey-data" className={`datahub-section`}>
             <h1 ref={ref2} className={`datahub-section-header ${inView2 ? 'header-underline-appear' : ''}`}>{t('datahubPage.survey.title')}</h1>
             <p className="datahub-section-text">
@@ -246,8 +263,10 @@ function DataHubPage() {
         </div>
 
         <div className='datahub-colour-transition' id="pink-to-light"></div>
+        */}
 
-                <div id="datahub-stratification-frames" className={`datahub-section`}>
+        {/* HIDDEN FOR NOW: stratification frames section
+        <div id="datahub-stratification-frames" className={`datahub-section`}>
             <h1 ref={ref3} className={`datahub-section-header ${inView3 ? 'header-underline-appear' : ''}`}>{t('datahubPage.stratification.title', { country: countryName })}</h1>
             <p className="datahub-country-indicator">{t('datahubPage.interview.subtitle', { country: countryName })}</p>
             <p className="datahub-section-text">{t('datahubPage.stratification.text')}</p>
@@ -263,6 +282,7 @@ function DataHubPage() {
                 <CitationBubble citations={stratificationFrameCitations[selectedCountry]} />
             </div>
         </div>
+        */}
 
     </div>
   );
