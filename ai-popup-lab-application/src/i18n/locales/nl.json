@@ -285,8 +285,8 @@
             "text": "Door de gegevens te downloaden, gaat u akkoord met de gebruiksvoorwaarden."
         },
         "interview": {
-            "title": "Menselijke referentiepunten: {{country}}",
-            "subtitle": "Dit zijn de menselijke referentiegegevens voor {{country}}.",
+            "title": "Menselijke referentiepunten",
+            "subtitle": "Dit zijn de menselijke referentiegegevens.",
             "text": "Persoonsgegevens over politieke voorkeuren, ingedeeld naar demografische kenmerken op persoonsniveau. De deelnemers vulden een gestructureerde vragenlijst in met demografische gegevens en informatie over hun stemgedrag in het verleden en de toekomst, en gingen hier in een interview van ongeveer 10 minuten dieper op in. Af en toe worden respondenten opnieuw benaderd en leveren ze vervolgopnames rond vergelijkbare thema's. Het interview en de enquêtegegevens worden aan elkaar gekoppeld via een unieke identificatiecode. Zowel de interviews als de enquêtegegevens zijn geanonimiseerd. Mocht u persoonlijk identificeerbare gegevens in de interviews opmerken, neem dan onmiddellijk contact op met de hoofdonderzoeker, dr. Roberto Cerina, via <span>r.cerina@uva.nl</span>.",
             "timeframe1": "18-04-2026 tot 30-04-2026",
             "timeframe2": "30-04-2026 tot 01-05-2026",

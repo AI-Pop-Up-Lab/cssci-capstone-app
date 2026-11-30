@@ -12,7 +12,8 @@
     padding-bottom: 100px;
 
     background: #D1E3DD;
-    background: linear-gradient(180deg,rgba(209, 227, 221, 1) 0%, rgba(155, 169, 176, 1) 100%);
+    /* background: linear-gradient(180deg,rgba(209, 227, 221, 1) 0%, rgba(155, 169, 176, 1) 100%); */
+    background: linear-gradient(180deg,rgba(209, 227, 221, 1) 0%, #335058 100%);
 }
 
 #datahub-intro.datahub-intro-no-human-benchmark{
@@ -94,22 +95,29 @@
 
 .datahub-colour-transition#dark-to-pink{
     background: #9BA9B0;
-    background: linear-gradient(180deg,rgba(155, 169, 176, 1) 0%, rgba(252, 191, 183, 1) 100%);
+    background: linear-gradient(180deg,rgba(51, 80, 88, 1) 0%, rgba(252, 191, 183, 1) 100%);
 }
 
 .datahub-colour-transition#pink-to-light{
     background: #FCBFB7;
-    background: linear-gradient(180deg, rgba(252, 191, 183, 1) 0%, rgba(51, 80, 88, 1) 100%);
+    background: linear-gradient(180deg, rgba(252, 191, 183, 1) 0%, rgba(155, 169, 176, 1) 100%);
 }
 
 .datahub-colour-transition#dark-to-light{
     background: #9BA9B0;
-    background: linear-gradient(180deg,rgba(155, 169, 176, 1) 0%, rgba(209, 227, 221, 1) 100%);
+    background: linear-gradient(180deg, #335058 0%, #D1E3DD 100%);
 }
 
-#datahub-interview-data{
+/* #datahub-interview-data{
     background-color: #9BA9B0;
     color: #FCBFB7;
+} */
+ 
+/* above is normal colouring, below is rules for just when it is by itself temporary */
+
+#datahub-interview-data{
+    background-color: #335058;
+    color: #D1E3DD;
 }
 
 #datahub-interview-data > h1::after{

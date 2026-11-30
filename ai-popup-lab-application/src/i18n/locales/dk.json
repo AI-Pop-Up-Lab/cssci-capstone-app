@@ -284,8 +284,8 @@
             "text": "Ved at downloade dataene accepterer du brugsbetingelserne."
         },
         "interview": {
-            "title": "Menneskelige sammenligningsgrundlag: {{country}}",
-            "subtitle": "Dette er de menneskelige benchmarkdata for {{country}}.",
+            "title": "Menneskelige sammenligningsgrundlag",
+            "subtitle": "Dette er de menneskelige benchmarkdata.",
             "text": "Personoplysninger om politiske præferencer opdelt efter demografiske data på individniveau. Deltagerne udfyldte et struktureret spørgeskema med oplysninger om demografi, tidligere og forventet stemmeadfærd og uddybede disse oplysninger i et ca. 10 minutter langt interview. Lejlighedsvis kontaktes respondenterne igen og leverer opfølgende lydoptagelser om lignende emner. Interviewet og undersøgelsesdataene matches ved hjælp af en unik identifikator. Både interviewene og undersøgelsesdataene er anonymiseret. Hvis du bemærker personligt identificerbare data i interviewene, bedes du straks kontakte hovedforskeren Dr. Roberto Cerina på <span>r.cerina@uva.nl</span>.",
             "timeframe1": "18-04-2026 til 30-04-2026",
             "timeframe2": "30-04-2026 til 01-05-2026",

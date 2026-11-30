@@ -220,7 +220,7 @@ function DataHubPage() {
         {hasHumanBenchmarkData && <>
         <div id="datahub-interview-data" className={`datahub-section`}>
             <h1 ref={ref1} className={`datahub-section-header ${inView1 ? 'header-underline-appear' : ''}`}>{t('datahubPage.interview.title', { country: countryName })}</h1>
-            <p className="datahub-country-indicator">{t('datahubPage.interview.subtitle', { country: countryName })}</p>
+            {/* <p className="datahub-country-indicator">{t('datahubPage.interview.subtitle', { country: countryName })}</p> */}
             <p className="datahub-section-text">
                 <Trans
                 i18nKey="datahubPage.interview.text"

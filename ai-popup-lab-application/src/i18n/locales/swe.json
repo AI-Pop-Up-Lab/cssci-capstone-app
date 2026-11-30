@@ -285,8 +285,8 @@
             "text": "Genom att ladda ner uppgifterna godkänner du användarvillkoren."
         },
         "interview": {
-            "title": "Mänskliga jämförelsevärden: {{country}}",
-            "subtitle": "Detta är de mänskliga jämförelsedata för {{country}}.",
+            "title": "Mänskliga jämförelsevärden",
+            "subtitle": "Detta är de mänskliga jämförelsedata.",
             "text": "Personuppgifter om politiska preferenser uppdelade efter demografiska faktorer på individnivå. Deltagarna besvarade en strukturerad enkät med uppgifter om demografi, tidigare och framtida röstbeteende, och fördjupade dessa uppgifter i en intervju som varade i cirka 10 minuter. Ibland kontaktas respondenterna på nytt och lämnar uppföljande röstinspelningar kring liknande teman. Intervjun och enkätuppgifterna kopplas samman med hjälp av en unik identifierare. Både intervjuerna och enkätuppgifterna är anonymiserade. Om du upptäcker några personligt identifierbara uppgifter i intervjuerna, vänligen kontakta omedelbart huvudforskaren Dr. Roberto Cerina på <span>r.cerina@uva.nl</span>.",
             "timeframe1": "18-04-2026 till 30-04-2026",
             "timeframe2": "30-04-2026 till 01-05-2026",
