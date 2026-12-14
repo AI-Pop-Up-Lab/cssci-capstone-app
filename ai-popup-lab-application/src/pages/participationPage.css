@@ -1,0 +1,186 @@
+.ParticipationPage{
+    padding: 0 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#participation-header{
+    margin-bottom: 20px;
+}
+
+#participation-header > h1{
+    font-size: 46px;
+}
+
+#participation-brief, #participation-code, #participation-roles, #participation-docs{
+    margin-bottom: 50px;
+}
+
+
+#participation-code > h1, #participation-roles > h1, #participation-docs > h1{
+    margin-bottom: 10px;
+}
+
+#participation-brief > p, #participation-code > p, #participation-roles > p, #participation-docs > p{
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+#participation-code > p > a{
+    color: #335058;
+    font-weight: 400;
+    text-decoration: underline;
+}
+
+#participation-docs-pdfwrapper{
+    padding: 40px 5% 0 5%;
+    width: calc(100% - 10%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#participation-docs-pdfwrapper > object{
+    width: 70%;
+    height: 80vh;
+}
+
+
+/* ---------- Responsive ---------- */
+
+/* Make sure long words and URLs never cause horizontal scrolling */
+.ParticipationPage{
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#participation-docs-pdfwrapper{
+    box-sizing: border-box;
+}
+
+/* Large tablets / small laptops */
+@media (max-width: 1024px){
+    #participation-header > h1{
+        font-size: 40px;
+    }
+
+    #participation-brief > p,
+    #participation-code > p,
+    #participation-roles > p,
+    #participation-docs > p{
+        max-width: 90%;
+    }
+
+    #participation-docs-pdfwrapper > object{
+        width: 85%;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px){
+    .ParticipationPage{
+        padding: 0 5%;
+    }
+
+    #participation-header > h1{
+        font-size: 34px;
+    }
+
+    #participation-brief,
+    #participation-code,
+    #participation-roles,
+    #participation-docs{
+        margin-bottom: 40px;
+    }
+
+    #participation-brief > p,
+    #participation-code > p,
+    #participation-roles > p,
+    #participation-docs > p{
+        max-width: 100%;
+    }
+
+    #participation-docs-pdfwrapper{
+        padding: 30px 0 0 0;
+        width: 100%;
+    }
+
+    #participation-docs-pdfwrapper > object{
+        width: 100%;
+        height: 70vh;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px){
+    .ParticipationPage{
+        padding: 0 4%;
+    }
+
+    #participation-header{
+        margin-bottom: 16px;
+    }
+
+    #participation-header > h1{
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    #participation-code > h1,
+    #participation-roles > h1,
+    #participation-docs > h1{
+        font-size: 24px;
+    }
+
+    #participation-brief,
+    #participation-code,
+    #participation-roles,
+    #participation-docs{
+        margin-bottom: 32px;
+    }
+
+    #participation-brief > p,
+    #participation-code > p,
+    #participation-roles > p,
+    #participation-docs > p{
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #participation-docs-pdfwrapper{
+        padding: 20px 0 0 0;
+    }
+
+    #participation-docs-pdfwrapper > object{
+        height: 60vh;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px){
+    #participation-header > h1{
+        font-size: 24px;
+    }
+
+    #participation-code > h1,
+    #participation-roles > h1,
+    #participation-docs > h1{
+        font-size: 21px;
+    }
+
+    #participation-brief > p,
+    #participation-code > p,
+    #participation-roles > p,
+    #participation-docs > p{
+        font-size: 14px;
+    }
+}
+
+/* Short landscape screens (phones turned sideways) */
+@media (max-height: 500px) and (orientation: landscape){
+    #participation-docs-pdfwrapper > object{
+        height: 90vh;
+    }
+}

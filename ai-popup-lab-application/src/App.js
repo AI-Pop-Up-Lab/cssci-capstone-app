@@ -26,6 +26,7 @@ import TeamPage from "./pages/teamPage.js";
 import NetworkingPlatformPage from "./pages/networkingpage";
 import TermsPage from "./pages/termsPage.js";
 import ThankYouPage from "./pages/thankYouPage.js";
+import ParticipationPage from "./pages/participationPage.js";
 
 // function to scroll to top of browser window, gets called when the pathname changes (user changes page on site)
 function ScrollToTop() {
@@ -74,6 +75,7 @@ function App() {
         <Route path="/networking" element={<NetworkingPlatformPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />
+        <Route path="/participation" element={<ParticipationPage />} />
       </Routes>
       {<DonationSectionWrapper />}
       <Footer />

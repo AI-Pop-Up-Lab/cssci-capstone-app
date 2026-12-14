@@ -53,6 +53,7 @@ function HeaderAndNavigation() {
               {/* <Link to="/about" onClick={() => setNavOpen(!navOpen)}>{t('header.links.about')}</Link> */}
               <Link to="/datahub" onClick={() => setNavOpen(!navOpen)}>{t('header.links.datahub')}</Link>
               <Link to="/team" onClick={() => setNavOpen(!navOpen)}>{t('header.links.team')}</Link>
+              <Link to="/participation" onClick={() => setNavOpen(!navOpen)}>{t('header.links.participation')}</Link>
               {/* <Link to="/ethics" onClick={() => setNavOpen(!navOpen)}>{t('header.links.ethics')}</Link> */}
             </div>
           </div>
